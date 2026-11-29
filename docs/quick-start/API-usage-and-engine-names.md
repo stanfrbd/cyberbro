@@ -340,7 +340,7 @@ Once the analysis is complete, retrieve the results using the `analysis_id`.
 ### InternetData
 **Name**: `internetdata`  
 **Supports**: IP, free_no_key  
-**Explaination**: Checks InternetData for IP, reversed obtained IP for a given domain / URL: ASN, company, country, abuse email, hostname, Tor, privacy relay (such as iCloud Private Relay) and anycast, free, no API key ([terms](https://internetdata.io/terms), [privacy](https://internetdata.io/privacy))
+**Explaination**: Checks InternetData for IP, reversed obtained IP for a given domain / URL: ASN, country, hostname, Tor, privacy relay (such as iCloud Private Relay) and anycast, free, no API key ([terms](https://internetdata.io/terms), [privacy](https://internetdata.io/privacy))
 
 ### Ioc.One (HTML)
 **Name**: `ioc_one_html`  

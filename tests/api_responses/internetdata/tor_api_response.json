@@ -27,17 +27,9 @@
     "asn": 198093,
     "name": "Foreningen for digitala fri- och rattigheter",
     "domain": "dfri.net",
-    "type": "business",
     "prefix": "171.25.193.0/24",
     "country": "SE",
     "rpki_status": "not_found"
   },
-  "company": {
-    "name": "Foreningen for digitala fri- och rattigheter",
-    "domain": "dfri.net"
-  },
-  "hostname": "tor-exit-read-me.dfri.se",
-  "abuse": {
-    "email": "abuse@dfri.net"
-  }
+  "hostname": "tor-exit-read-me.dfri.se"
 }

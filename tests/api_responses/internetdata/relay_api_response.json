@@ -27,17 +27,9 @@
     "asn": 36183,
     "name": "Akamai Technologies, Inc.",
     "domain": "akamai.com",
-    "type": "hosting",
     "prefix": "172.224.226.0/24",
     "country": "US",
     "rpki_status": "valid"
   },
-  "company": {
-    "name": "Akamai Technologies, Inc.",
-    "domain": "akamai.com"
-  },
-  "hostname": "a172-224-226-1.source.akaquill.net",
-  "abuse": {
-    "email": "abuse@akamai.com"
-  }
+  "hostname": "a172-224-226-1.source.akaquill.net"
 }

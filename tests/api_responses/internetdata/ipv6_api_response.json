@@ -22,17 +22,9 @@
     "asn": 15169,
     "name": "Google LLC",
     "domain": "google.com",
-    "type": "hosting",
     "prefix": "2001:4860::/32",
     "country": "US",
     "rpki_status": "valid"
   },
-  "company": {
-    "name": "Google LLC",
-    "domain": "google.com"
-  },
-  "hostname": "dns.google",
-  "abuse": {
-    "email": "arin-contact@google.com"
-  }
+  "hostname": "dns.google"
 }

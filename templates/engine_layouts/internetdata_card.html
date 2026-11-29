@@ -10,14 +10,8 @@
         <p><strong>Country: </strong>{{ inetd.country_name }} <span class="fi fi-{{ inetd.country_code | lower }}"></span></p>
         <p><strong>ASN: </strong>{{ inetd.asn }} {{ inetd.as_name }}</p>
 
-        {% if inetd.company_name %}
-        <p><strong>Company: </strong>{{ inetd.company_name }}{% if inetd.company_domain %} ({{ inetd.company_domain }}){% endif %}</p>
-        {% endif %}
         {% if inetd.hostname %}
         <p><strong>Hostname: </strong>{{ inetd.hostname }}</p>
-        {% endif %}
-        {% if inetd.abuse_email %}
-        <p><strong>Abuse: </strong>{{ inetd.abuse_email }}</p>
         {% endif %}
         {% if inetd.is_bogon %}
         <p><strong>Bogon: </strong>{{ inetd.is_bogon }}</p>

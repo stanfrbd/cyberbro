@@ -22,17 +22,9 @@
     "asn": 0,
     "name": "",
     "domain": "",
-    "type": "",
     "prefix": "",
     "country": "",
     "rpki_status": ""
   },
-  "company": {
-    "name": "",
-    "domain": ""
-  },
-  "hostname": "",
-  "abuse": {
-    "email": ""
-  }
+  "hostname": ""
 }

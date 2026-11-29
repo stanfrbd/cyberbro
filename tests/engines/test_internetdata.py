@@ -48,10 +48,7 @@ def test_analyze_ipv4(engine, ipv4_observable):
         "country_name": "United States",
         "asn": "AS15169",
         "as_name": "Google LLC",
-        "company_name": "Google LLC",
-        "company_domain": "google.com",
         "hostname": "dns.google",
-        "abuse_email": "network-abuse@google.com",
         "is_tor": False,
         "is_relay": False,
         "relay_provider": None,
@@ -125,10 +122,7 @@ def test_analyze_bogon(engine, ipv4_observable):
     assert result["country_name"] == "Unknown"
     assert result["asn"] == "Unknown"
     assert result["as_name"] == "Unknown"
-    assert result["company_name"] is None
-    assert result["company_domain"] is None
     assert result["hostname"] is None
-    assert result["abuse_email"] is None
 
 
 @responses.activate
@@ -137,7 +131,7 @@ def test_analyze_minimal_response(engine, ipv4_observable):
     responses.add(
         responses.GET,
         f"{API}/{ipv4_observable.value}",
-        json={"ip": ipv4_observable.value, "location": None, "asn": None, "company": None},
+        json={"ip": ipv4_observable.value, "location": None, "asn": None},
     )
 
     result = engine.analyze(ipv4_observable)
@@ -149,7 +143,6 @@ def test_analyze_minimal_response(engine, ipv4_observable):
     assert result["is_bogon"] is False
     assert result["country_name"] == "Unknown"
     assert result["asn"] == "Unknown"
-    assert result["abuse_email"] is None
 
 
 @pytest.mark.parametrize("status_code", [400, 429, 500, 503])
@@ -220,10 +213,7 @@ def test_create_export_row(engine):
             "country_name": "United States",
             "asn": "AS15169",
             "as_name": "Google LLC",
-            "company_name": "Google LLC",
-            "company_domain": "google.com",
             "hostname": "dns.google",
-            "abuse_email": "network-abuse@google.com",
             "is_tor": False,
             "is_relay": True,
             "relay_provider": "Apple iCloud Private Relay",
@@ -236,10 +226,7 @@ def test_create_export_row(engine):
         "inetd_country": "United States",
         "inetd_asn": "AS15169",
         "inetd_as_name": "Google LLC",
-        "inetd_company": "Google LLC",
-        "inetd_company_domain": "google.com",
         "inetd_hostname": "dns.google",
-        "inetd_abuse": "network-abuse@google.com",
         "inetd_tor": False,
         "inetd_relay": "Apple iCloud Private Relay",
         "inetd_anycast": True,
@@ -254,10 +241,7 @@ def test_create_export_row_none(engine):
         "inetd_country",
         "inetd_asn",
         "inetd_as_name",
-        "inetd_company",
-        "inetd_company_domain",
         "inetd_hostname",
-        "inetd_abuse",
         "inetd_tor",
         "inetd_relay",
         "inetd_anycast",

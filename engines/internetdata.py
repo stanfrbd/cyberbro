@@ -10,7 +10,7 @@ logger = logging.getLogger(__name__)
 
 
 class InternetDataEngine(BaseEngine):
-    """IP ownership and network data from InternetData, no API key.
+    """ASN and network data from InternetData, no API key.
 
     Each address is sent to api.internetdata.io, see https://internetdata.io/terms
     and https://internetdata.io/privacy.
@@ -48,8 +48,6 @@ class InternetDataEngine(BaseEngine):
     def _parse(self, data: dict[str, Any]) -> dict[str, Any]:
         location = data.get("location") or {}
         asn_data = data.get("asn") or {}
-        company = data.get("company") or {}
-        abuse = data.get("abuse") or {}
         relay = data.get("relay") or {}
         asn = asn_data.get("asn")
 
@@ -59,10 +57,7 @@ class InternetDataEngine(BaseEngine):
             "country_name": location.get("country_name") or "Unknown",
             "asn": f"AS{asn}" if asn else "Unknown",
             "as_name": asn_data.get("name") or "Unknown",
-            "company_name": company.get("name") or None,
-            "company_domain": company.get("domain") or None,
             "hostname": data.get("hostname") or None,
-            "abuse_email": abuse.get("email") or None,
             "is_tor": data.get("is_tor", False),
             "is_relay": data.get("is_relay", False),
             "relay_provider": relay.get("provider_name") or relay.get("provider") or None,
@@ -80,10 +75,7 @@ class InternetDataEngine(BaseEngine):
                     "country",
                     "asn",
                     "as_name",
-                    "company",
-                    "company_domain",
                     "hostname",
-                    "abuse",
                     "tor",
                     "relay",
                     "anycast",
@@ -95,10 +87,7 @@ class InternetDataEngine(BaseEngine):
             "inetd_country": analysis_result.get("country_name"),
             "inetd_asn": analysis_result.get("asn"),
             "inetd_as_name": analysis_result.get("as_name"),
-            "inetd_company": analysis_result.get("company_name"),
-            "inetd_company_domain": analysis_result.get("company_domain"),
             "inetd_hostname": analysis_result.get("hostname"),
-            "inetd_abuse": analysis_result.get("abuse_email"),
             "inetd_tor": analysis_result.get("is_tor"),
             "inetd_relay": analysis_result.get("relay_provider") or analysis_result.get("is_relay"),
             "inetd_anycast": analysis_result.get("is_anycast"),

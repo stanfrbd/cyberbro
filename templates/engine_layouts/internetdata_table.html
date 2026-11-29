@@ -5,16 +5,8 @@
         <span class="fi fi-{{ result.internetdata.country_code | lower }}"></span><br />
         <strong>ASN: </strong>{{ result.internetdata.asn }} {{ result.internetdata.as_name }}<br />
 
-        {% if result.internetdata.company_name %}
-            <strong>Company: </strong>{{ result.internetdata.company_name }}{% if result.internetdata.company_domain %} ({{ result.internetdata.company_domain }}){% endif %}<br />
-        {% endif %}
-
         {% if result.internetdata.hostname %}
             <strong>Hostname: </strong>{{ result.internetdata.hostname }}<br />
-        {% endif %}
-
-        {% if result.internetdata.abuse_email %}
-            <strong>Abuse: </strong>{{ result.internetdata.abuse_email }}<br />
         {% endif %}
 
         {% if result.internetdata.is_bogon == True %}

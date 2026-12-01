@@ -111,6 +111,9 @@
     {% if analysis_results.results[0].hudsonrock %}
     {% include "engine_layouts/hudsonrock_card.html" %}
     {% endif %}
+    {% if analysis_results.results[0].darkradar %}
+    {% include "engine_layouts/darkradar_card.html" %}
+    {% endif %}
     {% if analysis_results.results[0].criminalip %}
     {% include "engine_layouts/criminalip_card.html" %}
     {% endif %}

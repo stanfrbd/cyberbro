@@ -1,0 +1,31 @@
+
+<div class="card">
+    <h3>Dark Radar</h3>
+    {% set dr = analysis_results.results[0].darkradar %}
+    {% if not dr.found %}
+        <p>No infostealer records found.</p>
+    {% elif analysis_results.results[0].type == "EMAIL" %}
+        <p><strong>Found in infostealer logs</strong></p>
+        {% if dr.lastSeen %}<p><strong>Last Seen: </strong>{{ dr.lastSeen }}</p>{% endif %}
+        {% if dr.stealerFamily %}<p><strong>Stealer Family: </strong>{{ dr.stealerFamily }}</p>{% endif %}
+        {% if dr.services %}<p><strong>Saved Logins on Infected Device: </strong>{{ dr.services }}</p>{% endif %}
+    {% else %}
+        <p><strong>Compromised domain details</strong></p>
+        {% if dr.counts %}
+            <p><strong>Total: </strong>{{ dr.counts.total }}</p>
+            <p><strong>Employees: </strong>{{ dr.counts.employees }}</p>
+            <p><strong>Users: </strong>{{ dr.counts.users }}</p>
+            <p><strong>Third-party sites: </strong>{{ dr.counts.thirdParties }}</p>
+        {% elif dr.range %}
+            <p><strong>Records: </strong>{{ dr.range }}</p>
+        {% endif %}
+        {% if dr.lastEmployee %}<p><strong>Last Employee Compromised: </strong>{{ dr.lastEmployee }}</p>{% endif %}
+        {% if dr.lastUser %}<p><strong>Last User Compromised: </strong>{{ dr.lastUser }}</p>{% endif %}
+        {% if dr.families %}
+            <p><strong>Stealer Families: </strong>{% for f in dr.families %}{{ f.name }} ({{ f.share }}%){% if not loop.last %}, {% endif %}{% endfor %}</p>
+        {% endif %}
+    {% endif %}
+    {% if dr.source and dr.source.details %}
+        <p><a href="{{ dr.source.details }}" target="_blank" rel="noopener noreferrer">Details on Dark Radar</a></p>
+    {% endif %}
+</div>

@@ -779,6 +779,16 @@
                 }
             }
 
+            if (entry.darkradar?.found) {
+                const drFamilies = entry.type === "EMAIL"
+                    ? (entry.darkradar.stealerFamily ? [entry.darkradar.stealerFamily] : [])
+                    : (entry.darkradar.families || []).map((f) => f.name);
+                drFamilies.forEach((family) => {
+                    addNode(family, family, "stealer_family", "https://img.icons8.com/officexs/32/spam.png");
+                    edges.push({ from: obs, to: family, label: "Stealer Family (Dark Radar)" });
+                });
+            }
+
             if (entry.type === "EMAIL" && entry.hudsonrock?.stealers) {
                 entry.hudsonrock.stealers.forEach((stealer) => {
                     if (stealer.computer_name) {

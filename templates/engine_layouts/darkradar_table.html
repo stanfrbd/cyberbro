@@ -1,0 +1,28 @@
+<td>
+    {% set dr = result.darkradar %}
+    {% if dr and dr.found and result.type == "EMAIL" %}
+        <strong>Found in infostealer logs</strong><br/>
+        {% if dr.lastSeen %}<strong>Last Seen:</strong> {{ dr.lastSeen }}<br/>{% endif %}
+        {% if dr.stealerFamily %}<strong>Stealer Family:</strong> {{ dr.stealerFamily }}<br/>{% endif %}
+        {% if dr.services %}<strong>Saved Logins:</strong> {{ dr.services }}<br/>{% endif %}
+    {% elif dr and dr.found %}
+        <strong>Compromised domain details</strong>
+        {% if dr.counts %}
+            <p><strong>Total:</strong> {{ dr.counts.total }}</p>
+            <p><strong>Employees:</strong> {{ dr.counts.employees }}</p>
+            <p><strong>Users:</strong> {{ dr.counts.users }}</p>
+            <p><strong>Third-party sites:</strong> {{ dr.counts.thirdParties }}</p>
+        {% elif dr.range %}
+            <p><strong>Records:</strong> {{ dr.range }}</p>
+        {% endif %}
+        {% if dr.lastEmployee %}<p><strong>Last Employee Compromised:</strong> {{ dr.lastEmployee }}</p>{% endif %}
+        {% if dr.lastUser %}<p><strong>Last User Compromised:</strong> {{ dr.lastUser }}</p>{% endif %}
+        {% if dr.families %}
+            <p><strong>Stealer Families:</strong> {% for f in dr.families %}{{ f.name }} ({{ f.share }}%){% if not loop.last %}, {% endif %}{% endfor %}</p>
+        {% endif %}
+    {% elif dr %}
+        Not found
+    {% else %}
+        N/A
+    {% endif %}
+</td>

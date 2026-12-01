@@ -215,6 +215,10 @@
                     <th>Hudson Rock</th>
                     {% endif %}
 
+                    {% if "darkradar" in analysis_results.selected_engines %}
+                    <th>Dark Radar</th>
+                    {% endif %}
+
                     {% if "crowdstrike" in analysis_results.selected_engines %}
                     <th>CrowdStrike</th>
                     {% endif %}
@@ -419,6 +423,10 @@
 
                     {% if "hudsonrock" in analysis_results.selected_engines %}
                     {% include "engine_layouts/hudsonrock_table.html" %}
+                    {% endif %}
+
+                    {% if "darkradar" in analysis_results.selected_engines %}
+                    {% include "engine_layouts/darkradar_table.html" %}
                     {% endif %}
 
                     {% if "crowdstrike" in analysis_results.selected_engines %}

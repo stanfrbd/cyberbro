@@ -322,6 +322,7 @@ curl "http://localhost:5000/api/results/e88de647-b153-4904-91e5-8f5c79174854"
 * [Google](https://google.com/)
 * [Google DNS](https://dns.google/)
 * [Grep.App](https://grep.app/)
+* [Dark Radar](https://darkradar.com/)
 * [Hudson Rock](https://hudsonrock.com/)
 * [ICANN](https://lookup.icann.org/)
 * [IPapi](https://ipapi.is/)

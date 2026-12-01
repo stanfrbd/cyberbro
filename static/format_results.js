@@ -338,6 +338,23 @@ function formatResults(data) {
             }
         }
 
+        if (result.darkradar) {
+            const dr = result.darkradar;
+            plainText += `Dark Radar:\n`;
+            if (!dr.found) {
+                plainText += `Not found\n`;
+            } else if (result.type === "EMAIL") {
+                if (dr.lastSeen) plainText += `Last Seen: ${dr.lastSeen}\n`;
+                if (dr.stealerFamily) plainText += `Stealer Family: ${dr.stealerFamily}\n`;
+                if (dr.services) plainText += `Saved Logins: ${dr.services}\n`;
+            } else {
+                if (dr.counts) plainText += `Total: ${dr.counts.total}, Employees: ${dr.counts.employees}, Users: ${dr.counts.users}, Third-party sites: ${dr.counts.thirdParties}\n`;
+                if (dr.lastEmployee) plainText += `Last Employee Compromised: ${dr.lastEmployee}\n`;
+                if (dr.lastUser) plainText += `Last User Compromised: ${dr.lastUser}\n`;
+                if (dr.families && dr.families.length) plainText += `Stealer Families: ${dr.families.map(f => `${f.name} (${f.share}%)`).join(', ')}\n`;
+            }
+        }
+
         if (result.hudsonrock) {
             plainText += `Hudson Rock:\n`;
 

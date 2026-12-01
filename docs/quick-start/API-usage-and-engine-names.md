@@ -332,6 +332,11 @@ Once the analysis is complete, retrieve the results using the `analysis_id`.
 **Supports**: risk, domain, IP  
 **Explaination**: Checks Google Safe Browsing, free API key required
 
+### Dark Radar
+**Name**: `darkradar`  
+**Supports**: domain, URL, email, free_no_key  
+**Explaination**: Searches Dark Radar infostealer summaries for domains, URL, Email (counts, last compromise dates, stealer families), free, no API key
+
 ### Hudson Rock
 **Name**: `hudsonrock`  
 **Supports**: domain, URL, email, free_no_key  

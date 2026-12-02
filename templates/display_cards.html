@@ -84,6 +84,9 @@
     {% if analysis_results.results[0].google %}
     {% include "engine_layouts/google_card.html" %}
     {% endif %}
+    {% if analysis_results.results[0].specstream %}
+    {% include "engine_layouts/specstream_card.html" %}
+    {% endif %}
     {% if analysis_results.results[0].github %}
     {% include "engine_layouts/github_card.html" %}
     {% endif %}

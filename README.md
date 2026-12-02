@@ -153,6 +153,7 @@ RL_ANALYZE_API_KEY=token_here
 RL_ANALYZE_URL=https://spectra_analyse_url_here
 ROSTI_API_KEY=token_here
 SHODAN=token_here
+SPECSTREAM=token_here
 SPUR_US=token_here
 THREATFOX=token_here
 VIRUSTOTAL=token_here
@@ -341,6 +342,7 @@ curl "http://localhost:5000/api/results/e88de647-b153-4904-91e5-8f5c79174854"
 * [Rösti](https://rosti.bin.re/) - Repackaged Open Source Threat Intelligence
 * [ScanMalware](https://scanmalware.com/)
 * [Shodan](https://developer.shodan.io/)
+* [SpecStream](https://specstream.ai/search-api)
 * [Spur.us](https://spur.us/)
 * [ThreatFox](https://threatfox.abuse.ch/api/)
 * [URLscan](https://urlscan.io/)

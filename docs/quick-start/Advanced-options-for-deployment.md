@@ -76,6 +76,7 @@ MISP_FEEDBACK_TOKEN=token_here
 NOGON_BASE_URL=https://nogon.example.com
 NOGON_TOKEN=token_here
 SHODAN=api_key_here
+SPECSTREAM=api_key_here
 SPUR_US=api_key_here
 THREATFOX=api_key_here
 OPENCTI_API_KEY=api_key_here
@@ -157,6 +158,7 @@ services:
       - RL_ANALYZE_URL=${RL_ANALYZE_URL:-}
       - ROSTI_API_KEY=${ROSTI_API_KEY:-}
       - SHODAN=${SHODAN:-}
+      - SPECSTREAM=${SPECSTREAM:-}
       - SPUR_US=${SPUR_US:-}
       - THREATFOX=${THREATFOX:-}
       - VIRUSTOTAL=${VIRUSTOTAL:-}

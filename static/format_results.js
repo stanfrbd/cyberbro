@@ -194,6 +194,12 @@ function formatResults(data) {
                 plainText += `  - ${googleResult.title}: ${googleResult.url}\n`;
             });
         }
+        if (result.specstream && result.specstream.results.length > 0) {
+            plainText += `SpecStream:\n`;
+            result.specstream.results.forEach(specstreamResult => {
+                plainText += `  - ${specstreamResult.title}: ${specstreamResult.url}\n`;
+            });
+        }
         if (result.github && result.github.results.length > 0) {
             plainText += `Github:\n`;
             result.github.results.forEach(githubResult => {

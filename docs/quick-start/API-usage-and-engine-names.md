@@ -428,6 +428,11 @@ Once the analysis is complete, retrieve the results using the `analysis_id`.
 **Supports**: ports, IP  
 **Explaination**: Checks Shodan, reversed obtained IP for a given domain/URL, free API key required
 
+### SpecStream
+**Name**: `specstream`  
+**Supports**: domain, URL, IP, hash, extension, email  
+**Explaination**: Searches the live web with the SpecStream search API for all types of observable (exact phrase, up to 10 results), API key required (see https://specstream.ai/search-api)
+
 ### Spur.us
 **Name**: `spur`  
 **Supports**: VPN, proxy, paid API key required  

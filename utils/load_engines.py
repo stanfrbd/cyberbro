@@ -30,6 +30,7 @@ from engines.reversinglabs_spectra_analyze import RLAnalyzeEngine
 from engines.rosti import RostiEngine
 from engines.scanmalware import ScanMalwareEngine
 from engines.shodan import ShodanEngine
+from engines.specstream import SpecStreamEngine
 from engines.spur_us import SpurUSEngine
 from engines.threatfox import ThreatFoxEngine
 from engines.urlscan import URLScanEngine
@@ -82,6 +83,7 @@ def get_engine_instances(
         RLAnalyzeEngine(secrets, proxies, ssl_verify),
         RostiEngine(secrets, proxies, ssl_verify),
         ScanMalwareEngine(secrets, proxies, ssl_verify),
+        SpecStreamEngine(secrets, proxies, ssl_verify),
         SpurUSEngine(secrets, proxies, ssl_verify),
         ThreatFoxEngine(secrets, proxies, ssl_verify),
         URLScanEngine(secrets, proxies, ssl_verify),

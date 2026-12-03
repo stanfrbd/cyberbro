@@ -179,6 +179,10 @@
                     <th>Google</th>
                     {% endif %}
 
+                    {% if "specstream" in analysis_results.selected_engines %}
+                    <th>SpecStream</th>
+                    {% endif %}
+
                     {% if "github" in analysis_results.selected_engines %}
                     <th>Github</th>
                     {% endif %}
@@ -383,6 +387,10 @@
 
                     {% if "google" in analysis_results.selected_engines %}
                     {% include "engine_layouts/google_table.html" %}
+                    {% endif %}
+
+                    {% if "specstream" in analysis_results.selected_engines %}
+                    {% include "engine_layouts/specstream_table.html" %}
                     {% endif %}
 
                     {% if "github" in analysis_results.selected_engines %}

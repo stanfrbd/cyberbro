@@ -51,6 +51,7 @@ services:
       - RL_ANALYZE_URL=${RL_ANALYZE_URL:-}
       - ROSTI_API_KEY=${ROSTI_API_KEY:-}
       - SHODAN=${SHODAN:-}
+      - SPECSTREAM=${SPECSTREAM:-}
       - SPUR_US=${SPUR_US:-}
       - SSL_VERIFY=${SSL_VERIFY:-}
       - THREATFOX=${THREATFOX:-}

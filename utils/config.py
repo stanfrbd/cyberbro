@@ -56,6 +56,7 @@ class Secrets:
     rl_analyze_api_key: str = ""
     rosti_api_key: str = ""
     shodan: str = ""
+    specstream: str = ""
     spur_us: str = ""
     threatfox: str = ""
     gunicorn_workers_count: int = 1

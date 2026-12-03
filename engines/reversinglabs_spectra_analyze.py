@@ -51,10 +51,12 @@ class RLAnalyzeEngine(BaseEngine):
         self, observable_value: str, observable_type: ObservableType
     ) -> str | None:
         endpoint_map = {
-            ObservableType.IPV4: f"/ip/{observable_value}/analysis/ip/",
-            ObservableType.IPV6: f"/ip/{observable_value}/analysis/ip/",
-            ObservableType.FQDN: f"/domain/{observable_value}/analysis/domain/",
-            ObservableType.URL: f"/url/{urllib.parse.quote_plus(observable_value)}/analysis/url/",
+            ObservableType.IPV4: f"/ip/{observable_value}/detections/",
+            ObservableType.IPV6: f"/ip/{observable_value}/detections/",
+            ObservableType.FQDN: f"/domain/{observable_value}/detections/",
+            ObservableType.URL: (
+                f"/url/{urllib.parse.quote_plus(observable_value)}/report/detections/"
+            ),
             ObservableType.MD5: f"/{observable_value}/",
             ObservableType.SHA1: f"/{observable_value}/",
             ObservableType.SHA256: f"/{observable_value}/",

@@ -98,7 +98,7 @@ def url_malware_response_from_file():
 @pytest.fixture()
 def expected_fqdn_report():
     return {
-        "link": f"{API_URL}/domain/{FQDN}/analysis/domain/",
+        "link": f"{API_URL}/domain/{FQDN}/detections/",
         "malicious": 0,
         "malicious_files": 0,
         "report_color": "green",
@@ -156,7 +156,7 @@ def expected_sha256_report():
 @pytest.fixture()
 def expected_ipv4_report():
     return {
-        "link": f"{API_URL}/ip/{IP4}/analysis/ip/",
+        "link": f"{API_URL}/ip/{IP4}/detections/",
         "malicious": 2,
         "malicious_files": 0,
         "report_color": "yellow",
@@ -172,7 +172,7 @@ def expected_ipv4_report():
 @pytest.fixture()
 def expected_ipv6_report():
     return {
-        "link": f"{API_URL}/ip/{IP6}/analysis/ip/",
+        "link": f"{API_URL}/ip/{IP6}/detections/",
         "malicious": 0,
         "malicious_files": 0,
         "report_color": "green",
@@ -188,7 +188,7 @@ def expected_ipv6_report():
 @pytest.fixture()
 def expected_url_unknown_report():
     return {
-        "link": f"{API_URL}/url/{quote_plus(URL_UNKNOWN)}/analysis/url/",
+        "link": f"{API_URL}/url/{quote_plus(URL_UNKNOWN)}/report/detections/",
         "malicious": 0,
         "report_color": "green",
         "report_type": "network",
@@ -201,7 +201,7 @@ def expected_url_unknown_report():
 @pytest.fixture()
 def expected_url_malware_report():
     return {
-        "link": f"{API_URL}/url/{quote_plus(URL_MALWARE)}/analysis/url/",
+        "link": f"{API_URL}/url/{quote_plus(URL_MALWARE)}/report/detections/",
         "malicious": 7,
         "report_color": "red",
         "report_type": "network",
@@ -244,10 +244,10 @@ def test_get_api_endpoint(type: str, artifact: str, endpoint: str | None):
 @pytest.mark.parametrize(
     "type,artifact,endpoint",
     [
-        (ObservableType.IPV4, IP4, f"/ip/{IP4}/analysis/ip/"),
-        (ObservableType.IPV6, IP6, f"/ip/{IP6}/analysis/ip/"),
-        (ObservableType.FQDN, FQDN, f"/domain/{FQDN}/analysis/domain/"),
-        (ObservableType.URL, URL_UNKNOWN, f"/url/{quote_plus(URL_UNKNOWN)}/analysis/url/"),
+        (ObservableType.IPV4, IP4, f"/ip/{IP4}/detections/"),
+        (ObservableType.IPV6, IP6, f"/ip/{IP6}/detections/"),
+        (ObservableType.FQDN, FQDN, f"/domain/{FQDN}/detections/"),
+        (ObservableType.URL, URL_UNKNOWN, f"/url/{quote_plus(URL_UNKNOWN)}/report/detections/"),
         (ObservableType.MD5, MD5, f"/{MD5}/"),
         (ObservableType.SHA1, SHA1, f"/{SHA1}/"),
         (ObservableType.SHA256, SHA256, f"/{SHA256}/"),

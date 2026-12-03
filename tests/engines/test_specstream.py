@@ -26,15 +26,19 @@ def test_analyze_success(secrets_with_key, observable_domain):
         responses.GET,
         SPECSTREAM_SEARCH_URL,
         json={
-            "sources": [
-                {
-                    "title": "Example Domain",
-                    "url": "https://example.com/",
-                    "snippet": "This domain is for use in documentation examples.",
-                },
-                {"title": "", "url": "https://example.org/report", "snippet": None},
-                {"title": "No URL", "snippet": "dropped"},
-            ]
+            "data": {
+                "sources": [
+                    {
+                        "title": "Example Domain",
+                        "url": "https://example.com/",
+                        "snippet": "This domain is for use in documentation examples.",
+                    },
+                    {"title": "", "url": "https://example.org/report", "snippet": None},
+                    {"title": "No URL", "snippet": "dropped"},
+                ],
+                "passages": [],
+                "answer": None,
+            }
         },
         status=200,
     )
@@ -66,7 +70,12 @@ def test_analyze_success(secrets_with_key, observable_domain):
 @responses.activate
 def test_analyze_no_results(secrets_with_key, observable_domain):
     engine = SpecStreamEngine(secrets_with_key, proxies={}, ssl_verify=True)
-    responses.add(responses.GET, SPECSTREAM_SEARCH_URL, json={"sources": []}, status=200)
+    responses.add(
+        responses.GET,
+        SPECSTREAM_SEARCH_URL,
+        json={"data": {"sources": [], "passages": [], "answer": None}},
+        status=200,
+    )
 
     assert engine.analyze(observable_domain) == {"results": [], "total": 0}
 
@@ -81,7 +90,12 @@ def test_analyze_missing_api_key(observable_domain, caplog):
 @responses.activate
 def test_analyze_http_error(secrets_with_key, observable_domain):
     engine = SpecStreamEngine(secrets_with_key, proxies={}, ssl_verify=True)
-    responses.add(responses.GET, SPECSTREAM_SEARCH_URL, json={"detail": "invalid key"}, status=401)
+    responses.add(
+        responses.GET,
+        SPECSTREAM_SEARCH_URL,
+        json={"error": {"code": "invalid_api_key", "message": "Invalid API key", "details": {}}},
+        status=401,
+    )
 
     result = engine.analyze(observable_domain)
 

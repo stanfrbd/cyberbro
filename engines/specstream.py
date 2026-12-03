@@ -70,13 +70,14 @@ class SpecStreamEngine(BaseEngine):
                 }
 
             try:
-                data = resp.json()
+                body = resp.json()
             except ValueError:
                 logger.error(
                     "Expected JSON from SpecStream for '%s' but got none.", observable.value
                 )
                 return None
 
+            data = body.get("data") or {}
             sources: list = data.get("sources") or []
             search_results = [
                 {

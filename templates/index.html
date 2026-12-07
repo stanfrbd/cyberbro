@@ -101,6 +101,7 @@ Or just IoC (plain text, separated, html, json, csv, log data, garbage data, fan
                 'virustotal': '🦠',
                 'vpndetection': '🕵️',
                 'webscout': '🌐',
+                'whoisfreaks': '🕰️',
                 'ms_tenant_check': '🏢'
             };
 
@@ -143,6 +144,7 @@ Or just IoC (plain text, separated, html, json, csv, log data, garbage data, fan
                 { name: "virustotal", label: "VirusTotal", supports: "hash risk ip domain url", checked: false, description: "Multi-engine malware scanner", tooltip: "Checks VirusTotal for IP, domain, URL, hash, free API key required" },
                 { name: "vpndetection", label: "VPNDetection", supports: "ip vpn free_no_key", checked: false, description: "VPN, Tor & relay detection (free)", tooltip: "Checks VPNDetection for IP, reversed obtained IP for a given domain / URL: VPN, Tor, privacy relay, country and ASN, free, no API key" },
                 { name: "webscout", label: "WebScout", supports: "ip vpn proxy risk", checked: false, description: "IP reputation & risk scoring", tooltip: "Checks WebScout for IP, reversed obtained IP for a given domain / URL, free or paid API key required" },
+                { name: "whoisfreaks", label: "WhoisFreaks", supports: "domain url", checked: false, description: "WHOIS history & reverse WHOIS", tooltip: "Checks WhoisFreaks WHOIS history for domain, URL, and pivots on the registrant email with reverse WHOIS when it is not privacy-protected, API key required" },
             ];
 
             const enginesToDisplay = GUI_ENABLED_ENGINES.length > 0

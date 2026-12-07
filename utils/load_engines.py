@@ -36,6 +36,7 @@ from engines.urlscan import URLScanEngine
 from engines.virustotal import VirusTotalEngine
 from engines.vpndetection import VPNDetectionEngine
 from engines.webscout import WebscoutEngine
+from engines.whoisfreaks import WhoisFreaksEngine
 from models.base_engine import BaseEngine
 from utils.config import Secrets
 
@@ -87,6 +88,7 @@ def get_engine_instances(
         URLScanEngine(secrets, proxies, ssl_verify),
         VPNDetectionEngine(secrets, proxies, ssl_verify),
         WebscoutEngine(secrets, proxies, ssl_verify),
+        WhoisFreaksEngine(secrets, proxies, ssl_verify),
     ]
 
     return {engine.name: engine for engine in engines}

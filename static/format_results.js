@@ -95,6 +95,9 @@ function formatResults(data) {
         if (result.ipquery) {
             plainText += `IPquery: Geolocation: ${result.ipquery.geolocation}, Country: ${result.ipquery.country_name}, ASN: ${result.ipquery.asn} ${result.ipquery.isp}, Risk Score: ${result.ipquery.risk_score}, Proxy: ${result.ipquery.is_proxy}, Tor: ${result.ipquery.is_tor}, VPN: ${result.ipquery.is_vpn}\n`;
         }
+        if (result.vpndetection) {
+            plainText += `VPNDetection: Country: ${result.vpndetection.country_name}, ASN: ${result.vpndetection.asn} ${result.vpndetection.as_name}, VPN: ${result.vpndetection.is_vpn}, Tor: ${result.vpndetection.is_tor}, Relay: ${result.vpndetection.relay_provider || result.vpndetection.is_relay}\n`;
+        }
         if (result.ipinfo) {
             plainText += `IPinfo: Geolocation: ${result.ipinfo.geolocation}, Country: ${result.ipinfo.country_name}, ASN: ${result.ipinfo.asn}\n`;
         }
@@ -356,12 +359,12 @@ function formatResults(data) {
 
         }
 
-        if (result.hister) {
-            plainText += `Hister:\n`;
-            plainText += `  - Total results: ${result.hister.total}\n`;
-            if (result.hister.total > 0) {
-                result.hister.results.forEach(histerResult => {
-                    plainText += `  - ${histerResult.title}: ${histerResult.url}\n`;
+        if (result.nogon) {
+            plainText += `Nogon:\n`;
+            plainText += `  - Total results: ${result.nogon.total}\n`;
+            if (result.nogon.total > 0) {
+                result.nogon.results.forEach(nogonResult => {
+                    plainText += `  - ${nogonResult.title}: ${nogonResult.url}\n`;
                 });
             }
         }

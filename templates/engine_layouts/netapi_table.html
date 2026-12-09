@@ -1,0 +1,14 @@
+<td>
+    {% if result.netapi %}
+        {% if result.netapi.listed_now or result.netapi.listed_ever %}
+            <a href="{{ result.netapi.link }}" target="_blank">{{ "Listed now" if result.netapi.listed_now else "Listed in the past" }}</a><br/>
+            {% if result.netapi.block_reason %}{{ result.netapi.block_reason }}<br/>{% endif %}
+            {% if result.netapi.matched_value and result.netapi.matched_value != result.observable | string %}<strong>Matched:</strong> {{ result.netapi.matched_value }}<br/>{% endif %}
+            <strong>Last seen:</strong> {{ result.netapi.last_seen }}
+        {% else %}
+            Not Found
+        {% endif %}
+    {% else %}
+        Not applicable
+    {% endif %}
+</td>

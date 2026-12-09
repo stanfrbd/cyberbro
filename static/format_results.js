@@ -149,6 +149,14 @@ function formatResults(data) {
         if (result.shodan) {
             plainText += `Shodan: Ports: ${result.shodan.ports.join(', ')}${result.shodan.tags.length > 0 ? `, Tags: ${result.shodan.tags.join(', ')}` : ''}\n`;
         }
+        if (result.netapi && (result.netapi.listed_now || result.netapi.listed_ever)) {
+            plainText += `NetAPI: ${result.netapi.listed_now ? 'Listed now' : 'Listed in the past'}`;
+            if (result.netapi.block_reason) {
+                plainText += `, Reason: ${result.netapi.block_reason}`;
+            }
+            plainText += `, Last seen: ${result.netapi.last_seen}
+`;
+        }
         if (result.phishtank) {
             plainText += `Phishtank: In Database: ${result.phishtank.in_database}\n`;
         }

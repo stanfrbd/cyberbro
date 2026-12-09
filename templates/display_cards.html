@@ -72,6 +72,10 @@
     {% if analysis_results.results[0].rosti %}
     {% include "engine_layouts/rosti_card.html" %}
     {% endif %}
+    {% if analysis_results.results[0].netapi %}
+    {% include "engine_layouts/netapi_card.html" %}
+    {% endif %}
+
     {% if analysis_results.results[0].phishtank %}
     {% include "engine_layouts/phishtank_card.html" %}
     {% endif %}

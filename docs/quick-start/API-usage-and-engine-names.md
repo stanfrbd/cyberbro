@@ -382,6 +382,11 @@ Once the analysis is complete, retrieve the results using the `analysis_id`.
 **Supports**: hash, IP, domain, free_no_key  
 **Explaination**: Checks MISP-Feedback warninglists for IP, domain, hashes to identify false positives, free, no API key required
 
+### NetAPI
+**Name**: `netapi`  
+**Supports**: risk, IP, domain, URL, free_no_key  
+**Explaination**: Checks the NetAPI compromised lists for IP, domains, URL, free, no API key. An IP is checked against the addresses that attacked the NetAPI honeypot sensors in the last 48 hours, a domain against the live list of malware domains on sinkhole name servers, domains related to confirmed phishing and the CERT Polska list (a hostname also matches a listed parent domain). Without a key the API allows 30 requests a minute and 1,000 a day per IP; the engine spaces its requests to stay under the per-minute limit.
+
 ### Nogon
 
 - **Name** `nogon`

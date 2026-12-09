@@ -1,0 +1,16 @@
+<div class="card">
+    <h3>NetAPI</h3>
+    {% set netapi = analysis_results.results[0].netapi %}
+    {% if netapi.listed_now or netapi.listed_ever %}
+        <p><strong>Status: </strong><a href="{{ netapi.link }}" target="_blank">{{ "Listed now" if netapi.listed_now else "Listed in the past" }}</a></p>
+        {% if netapi.block_reason %}
+            <p><strong>Reason: </strong>{{ netapi.block_reason }}{% if netapi.threat_type %} ({{ netapi.threat_type }}){% endif %}</p>
+        {% endif %}
+        {% if netapi.matched_value and netapi.matched_value != analysis_results.results[0].observable | string %}
+            <p><strong>Matched: </strong>{{ netapi.matched_value }}</p>
+        {% endif %}
+        <p><strong>Last seen: </strong>{{ netapi.last_seen }}</p>
+    {% else %}
+        <p>Not Found</p>
+    {% endif %}
+</div>

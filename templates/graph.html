@@ -554,6 +554,13 @@
                 });
             }
 
+            if (entry.netapi?.listed_now) {
+                const reason = entry.netapi.block_reason || "listed";
+                const netapiNode = reason.startsWith("NetAPI") ? reason : `NetAPI: ${reason}`;
+                addNode(netapiNode, netapiNode, "netapi", "https://img.icons8.com/officexs/32/high-priority.png");
+                edges.push({ from: obs, to: netapiNode, label: "Listed (NetAPI)" });
+            }
+
             if (entry.threatfox?.malware_printable) {
                 entry.threatfox.malware_printable.forEach((malware) => {
                     addNode(malware, malware, "malware", "https://img.icons8.com/officexs/32/spam.png");

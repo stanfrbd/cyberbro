@@ -155,6 +155,10 @@
                     <th>Shodan</th>
                     {% endif %}
 
+                    {% if "netapi" in analysis_results.selected_engines %}
+                    <th>NetAPI</th>
+                    {% endif %}
+
                     {% if "phishtank" in analysis_results.selected_engines %}
                     <th>Phishtank</th>
                     {% endif %}
@@ -359,6 +363,10 @@
 
                     {% if "shodan" in analysis_results.selected_engines %}
                     {% include "engine_layouts/shodan_table.html" %}
+                    {% endif %}
+
+                    {% if "netapi" in analysis_results.selected_engines %}
+                    {% include "engine_layouts/netapi_table.html" %}
                     {% endif %}
 
                     {% if "phishtank" in analysis_results.selected_engines %}

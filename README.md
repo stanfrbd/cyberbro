@@ -332,6 +332,7 @@ curl "http://localhost:5000/api/results/e88de647-b153-4904-91e5-8f5c79174854"
 * [Microsoft Entra ID (OpenID Configuration)](https://login.microsoftonline.com/)
 * [MISP](https://www.misp-project.org/)
 * [MISP Feedback](https://github.com/MISP/misp-feedback/)
+* [NetAPI](https://netapi.com/compromised-ips/)
 * [Nogon](https://nogon.eu)
 * [OpenCTI](https://www.opencti.io/)
 * [OpenRDAP](https://www.openrdap.org/)

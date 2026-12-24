@@ -652,6 +652,22 @@
                 });
             }
 
+            // SearchApi (Google) results
+            if (entry.searchapi?.results) {
+                entry.searchapi.results.forEach((result) => {
+                    if (result.url) {
+                        const nodeId = `searchapi_result:${result.url}`;
+                        addNode(
+                            nodeId,
+                            result.title,
+                            "searchapi",
+                            "https://img.icons8.com/officexs/32/google-logo.png",
+                        );
+                        edges.push({ from: obs, to: nodeId, label: "SearchApi (Google)" });
+                    }
+                });
+            }
+
             // Check for MS Tenant data
             if (entry.ms_tenant_check && entry.ms_tenant_check.tenant_found) {
                 const tenantLabel = entry.ms_tenant_check.tenant_id

@@ -179,6 +179,10 @@
                     <th>Google</th>
                     {% endif %}
 
+                    {% if "searchapi" in analysis_results.selected_engines %}
+                    <th>SearchApi (Google)</th>
+                    {% endif %}
+
                     {% if "github" in analysis_results.selected_engines %}
                     <th>Github</th>
                     {% endif %}
@@ -383,6 +387,10 @@
 
                     {% if "google" in analysis_results.selected_engines %}
                     {% include "engine_layouts/google_table.html" %}
+                    {% endif %}
+
+                    {% if "searchapi" in analysis_results.selected_engines %}
+                    {% include "engine_layouts/searchapi_table.html" %}
                     {% endif %}
 
                     {% if "github" in analysis_results.selected_engines %}

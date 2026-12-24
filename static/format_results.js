@@ -194,6 +194,12 @@ function formatResults(data) {
                 plainText += `  - ${googleResult.title}: ${googleResult.url}\n`;
             });
         }
+        if (result.searchapi && result.searchapi.results.length > 0) {
+            plainText += `SearchApi (Google):\n`;
+            result.searchapi.results.forEach(searchapiResult => {
+                plainText += `  - ${searchapiResult.title}: ${searchapiResult.url}\n`;
+            });
+        }
         if (result.github && result.github.results.length > 0) {
             plainText += `Github:\n`;
             result.github.results.forEach(githubResult => {

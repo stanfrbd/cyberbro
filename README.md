@@ -152,6 +152,7 @@ RANSOMWARE_LIVE_API_KEY=token_here
 RL_ANALYZE_API_KEY=token_here
 RL_ANALYZE_URL=https://spectra_analyse_url_here
 ROSTI_API_KEY=token_here
+SEARCHAPI_API_KEY=token_here
 SHODAN=token_here
 SPUR_US=token_here
 THREATFOX=token_here
@@ -340,6 +341,7 @@ curl "http://localhost:5000/api/results/e88de647-b153-4904-91e5-8f5c79174854"
 * [ReversingLabs Spectra Analyze](https://www.reversinglabs.com/products/spectra-analyze)
 * [Rösti](https://rosti.bin.re/) - Repackaged Open Source Threat Intelligence
 * [ScanMalware](https://scanmalware.com/)
+* [SearchApi](https://www.searchapi.io/)
 * [Shodan](https://developer.shodan.io/)
 * [Spur.us](https://spur.us/)
 * [ThreatFox](https://threatfox.abuse.ch/api/)

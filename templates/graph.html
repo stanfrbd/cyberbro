@@ -652,6 +652,14 @@
                 });
             }
 
+            if (entry.serpapi?.results) {
+                entry.serpapi.results.forEach((row) => {
+                    const nodeId = `serpapi_result:${row.url}`;
+                    addNode(nodeId, row.title, "serpapi");
+                    edges.push({ from: obs, to: nodeId, label: "SerpApi" });
+                });
+            }
+
             // Check for MS Tenant data
             if (entry.ms_tenant_check && entry.ms_tenant_check.tenant_found) {
                 const tenantLabel = entry.ms_tenant_check.tenant_id

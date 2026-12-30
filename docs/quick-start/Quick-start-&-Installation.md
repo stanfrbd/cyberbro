@@ -55,6 +55,10 @@ NOGON_TOKEN=your_bearer_token_here
 
 Replace the example URL and token with your instance details, then select Nogon in the GUI or use `nogon` in API requests. See the [Nogon API key guide](../api-keys/Get-Nogon-API-key.md) for token setup and migration details.
 
+### Optional SerpApi setup
+
+Set `SERPAPI_API_KEY` in `.env` to enable SerpApi, then select **SerpApi** in the GUI or use `serpapi` in API requests. See the [SerpApi API key guide](../api-keys/Get-SerpApi-API-key.md) for setup and engine options.
+
 ## Launch the app
 
 ## Lazy and easy - use Docker

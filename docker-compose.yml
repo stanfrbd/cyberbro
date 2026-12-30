@@ -50,6 +50,8 @@ services:
       - RL_ANALYZE_API_KEY=${RL_ANALYZE_API_KEY:-}
       - RL_ANALYZE_URL=${RL_ANALYZE_URL:-}
       - ROSTI_API_KEY=${ROSTI_API_KEY:-}
+      - SERPAPI_API_KEY=${SERPAPI_API_KEY:-}
+      - SERPAPI_ENGINE=${SERPAPI_ENGINE:-google}
       - SHODAN=${SHODAN:-}
       - SPUR_US=${SPUR_US:-}
       - SSL_VERIFY=${SSL_VERIFY:-}

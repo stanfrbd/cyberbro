@@ -55,6 +55,8 @@ class Secrets:
     rl_analyze_url: str = ""
     rl_analyze_api_key: str = ""
     rosti_api_key: str = ""
+    serpapi_api_key: str = field(default="", repr=False)
+    serpapi_engine: str = "google"
     shodan: str = ""
     spur_us: str = ""
     threatfox: str = ""

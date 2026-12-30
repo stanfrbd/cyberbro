@@ -423,6 +423,11 @@ Once the analysis is complete, retrieve the results using the `analysis_id`.
 **Supports**: domain, URL  
 **Explanation**: Checks the Ransomware.Live Pro API to determine whether a domain has appeared as a ransomware victim on a data leak site (DLS), paid API key required (see https://www.ransomware.live/api)
 
+### SerpApi
+**Name**: `serpapi`  
+**Supports**: domain, URL, email, IP, hash, extension  
+**Explanation**: Finds web or news results for the observable. An API key is required; see the [SerpApi API key guide](../api-keys/Get-SerpApi-API-key.md).
+
 ### Shodan
 **Name**: `shodan`  
 **Supports**: ports, IP  

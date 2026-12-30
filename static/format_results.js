@@ -194,6 +194,18 @@ function formatResults(data) {
                 plainText += `  - ${googleResult.title}: ${googleResult.url}\n`;
             });
         }
+        if (result.serpapi) {
+            plainText += `SerpApi:\n`;
+            if (result.serpapi.error) {
+                plainText += `  ${result.serpapi.error}\n`;
+            } else if (result.serpapi.results.length === 0) {
+                plainText += `  Not Found\n`;
+            } else {
+                result.serpapi.results.forEach(row => {
+                    plainText += `  - ${row.title}: ${row.url}\n`;
+                });
+            }
+        }
         if (result.github && result.github.results.length > 0) {
             plainText += `Github:\n`;
             result.github.results.forEach(githubResult => {

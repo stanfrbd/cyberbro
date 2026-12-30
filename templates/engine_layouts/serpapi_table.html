@@ -1,0 +1,15 @@
+{% set search = result.serpapi %}
+<td>
+    {% if not search %}
+        Not applicable
+    {% elif search.error %}
+        {{ search.error }}. Check Cyberbro logs for details.
+    {% elif search.results %}
+        <strong>Search results:</strong><br/>
+        {% for row in search.results %}
+            <a href="{{ row.url }}" target="_blank" rel="noopener noreferrer" title="{{ row.description }}">{{ row.title }}</a><br/>
+        {% endfor %}
+    {% else %}
+        Not Found
+    {% endif %}
+</td>

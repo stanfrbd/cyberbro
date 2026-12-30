@@ -1,0 +1,14 @@
+{% set search = analysis_results.results[0].serpapi %}
+<div class="card">
+    <h3>SerpApi</h3>
+    <p><strong>Search results: </strong></p>
+    {% if search.error %}
+        <p>{{ search.error }}. Check Cyberbro logs for details.</p>
+    {% elif search.results %}
+        {% for row in search.results %}
+            <p><a href="{{ row.url }}" target="_blank" rel="noopener noreferrer" title="{{ row.description }}">{{ row.title }}</a></p>
+        {% endfor %}
+    {% else %}
+        <p>Not Found</p>
+    {% endif %}
+</div>

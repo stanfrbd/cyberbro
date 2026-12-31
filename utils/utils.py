@@ -186,9 +186,13 @@ def extract_observables(text: str) -> list[Observable]:
             seen.add(ipv6)
             results.append(Observable(value=ipv6, type=ObservableType.IPV6))
 
-    # filter invalid TLDs using tldextract and the list of invalid TLDs
+    # filter invalid TLDs using tldextract and the list of invalid TLDs,
+    # and values that only look like an IP address, e.g. the version number 15.2.986.5
     filtered_results: list[Observable] = []
     for result in results:
+        is_ip: bool = result.type in (ObservableType.IPV4, ObservableType.IPV6)
+        if is_ip and not is_valid_ip(result.value):
+            continue
         if result.type is ObservableType.FQDN:
             tld = result.value.split(".")[-1]
             extracted = tldextract.extract(result.value)
@@ -197,6 +201,14 @@ def extract_observables(text: str) -> list[Observable]:
         filtered_results.append(result)
 
     return filtered_results
+
+
+def is_valid_ip(value: str) -> bool:
+    try:
+        ipaddress.ip_address(value)
+        return True
+    except ValueError:
+        return False
 
 
 def is_really_ipv6(value) -> bool:

@@ -77,3 +77,26 @@ def test_extract_observables():
 
     results_set: set[Observable] = set(extract_observables(text))
     assert results_set == expected_set
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        # Version numbers and other values above 255
+        ("Exchange 15.2.986.5 contacted 8.8.8.8", ["8.8.8.8"]),
+        ("15.2.986.5", []),
+        ("256.1.1.1 1.2.3.999", []),
+        # Leading zeros are ambiguous (decimal or octal), so Python rejects them
+        ("192.168.001.001", []),
+        # Accepted by the IPv6 pattern, but not an address
+        ("fe80:%2", []),
+        # Valid addresses are kept
+        ("0.0.0.0 255.255.255.255", ["0.0.0.0", "255.255.255.255"]),
+        (
+            "2001:0db8:85a3:0000:0000:8a2e:0370:7334",
+            ["2001:0db8:85a3:0000:0000:8a2e:0370:7334"],
+        ),
+    ],
+)
+def test_extract_observables_skips_invalid_ips(text: str, expected: list[str]) -> None:
+    assert [observable.value for observable in extract_observables(text)] == expected

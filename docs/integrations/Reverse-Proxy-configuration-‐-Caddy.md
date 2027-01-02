@@ -26,4 +26,7 @@ sudo service caddy reload
 5. Access https://cyberbro.example.com (with an automatic Let's Encrypt certificate), that's great with `caddy`
 
 !!! warning
-    Make sure to set up proper filtering and security for your reverse proxy, especially if you are exposing Cyberbro to the internet (which is not recommended without proper security measures like WAF, external authentication tool... etc.).
+    Cyberbro has **no built-in authentication or authorization**, and a reverse proxy or WAF alone is **not** a substitute for authentication.
+    Do not expose Cyberbro to untrusted networks or the public Internet without placing external authentication and access controls in front of **all** routes — for example, Cloudflare Access, Authelia, Authentik, Caddy's `basic_auth`, or a VPN with IP allowlisting.
+    When running Caddy and Docker on the same host, bind Cyberbro's published port to loopback (`"127.0.0.1:${HOST_PORT:-5000}:${FLASK_PORT:-5000}"`) so it cannot be reached directly around Caddy.
+    See [Security and access control](../quick-start/Advanced-options-for-deployment.md#security-and-access-control) for full deployment guidance.

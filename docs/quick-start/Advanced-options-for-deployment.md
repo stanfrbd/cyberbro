@@ -263,6 +263,35 @@ export API_CACHE_TIMEOUT=86400
 export DISABLE_VERSION_CHECK=true
 ```
 
+## Security and access control
+
+!!! warning
+    **Cyberbro does not provide built-in authentication or authorization.** This is an intentional design choice, and native authentication is not currently planned. Anyone who can reach the application may start analyses, read analysis history and results, export data, and consume configured third-party API quotas.
+
+**Do not expose Cyberbro directly to the public Internet or other untrusted networks without external access controls.** Protect **all** routes — including `/`, `/analyze`, `/history`, `/results/<analysis_id>`, `/export/<analysis_id>`, `/graph/<analysis_id>`, `/stats`, and `/{API_PREFIX}/*` (default `/api/*`) — using one or more established layers:
+
+- **Identity-aware access proxy**, such as [Cloudflare Access](https://developers.cloudflare.com/cloudflare-one/applications/).
+- **Authentication-enabled reverse proxy**, placing an auth provider such as [Authelia](https://www.authelia.com/) or [Authentik](https://goauthentik.io/) in front of your reverse proxy (or using your proxy's built-in authentication, such as Caddy's `basic_auth`). See [Reverse Proxy Configuration (Caddy)](../integrations/Reverse-Proxy-configuration-‐-Caddy.md).
+- **Network isolation**, such as a VPN, firewall rules, or IP allowlisting for restricted internal deployments.
+
+A reverse proxy or WAF alone does **not** provide authentication.
+
+### Network binding and CORS notes
+
+- **Without Docker**, `FLASK_HOST` defaults to `127.0.0.1` (`utils/config.py`, `prod/gunicorn.conf.py`), so Cyberbro listens only on loopback unless you change `FLASK_HOST`.
+- **With Docker**, `docker-compose.yml` sets `FLASK_HOST=0.0.0.0` inside the container and publishes `"${HOST_PORT:-5000}:${FLASK_PORT:-5000}"` on all host interfaces by default. When running a reverse proxy on the same host, restrict the host mapping to loopback:
+
+  ```yaml
+  ports:
+    - "127.0.0.1:${HOST_PORT:-5000}:${FLASK_PORT:-5000}"
+  ```
+
+- **CORS**: `app.py` enables permissive `CORS(app)` by default for compatibility (including browser extensions). Treat external authentication and network restrictions as the primary boundary, and avoid exposing unauthenticated origins.
+
+Cyberbro is intended to stay a lightweight IOC enrichment tool rather than a multi-user threat intelligence platform. If you need native authentication and user management, consider [IntelOwl](https://github.com/intelowlproject/IntelOwl).
+
+See [SECURITY.md](https://github.com/stanfrbd/cyberbro/blob/main/SECURITY.md) for deployment expectations and private vulnerability reporting.
+
 ## Related documentation
 
 - [API usage and engine names](https://docs.cyberbro.net/quick-start/API-usage-and-engine-names)

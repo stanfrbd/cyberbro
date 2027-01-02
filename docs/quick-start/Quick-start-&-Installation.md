@@ -57,6 +57,12 @@ Replace the example URL and token with your instance details, then select Nogon 
 
 ## Launch the app
 
+!!! warning "No built-in authentication"
+    Cyberbro does not provide built-in authentication or authorization. By default,
+    `docker compose up` publishes port `5000` on all host interfaces (`"${HOST_PORT:-5000}:${FLASK_PORT:-5000}"`).
+    Do not expose Cyberbro to untrusted networks or the public Internet without external access controls
+    covering all routes. See [Security and access control](Advanced-options-for-deployment.md#security-and-access-control).
+
 ## Lazy and easy - use Docker
 
 !!! warning
